@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  litellm-proxy:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - PROXY_HOST=0.0.0.0
+      - PROXY_PORT=8000
+      - DEFAULT_GEMINI_MODEL=gemini-pro
+    env_file:
+      - .env
+    restart: unless-stopped
+    container_name: litellm-proxy
+
